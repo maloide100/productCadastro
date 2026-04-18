@@ -1,0 +1,198 @@
+{
+    "_type": "export",
+    "__exportFormat": 4,
+    "__exportDate": "2026-04-18T00:00:00.000Z",
+    "__version": 4,
+    "resources": [
+        {
+            "_id": "wrk_1",
+            "_type": "workspace",
+            "created": 1713398400000,
+            "description": "API Cadastro Produto - Rust",
+            "modified": 1713398400000,
+            "name": "API Cadastro Produto",
+            "parentId": null,
+            "scope": null
+        },
+        {
+            "_id": "env_1",
+            "_type": "environment",
+            "created": 1713398400000,
+            "data": {
+                "base_url": "http://localhost:3000"
+            },
+            "dataPropertyOrder": {
+                "&": [
+                    "base_url"
+                ]
+            },
+            "isPrivate": false,
+            "modified": 1713398400000,
+            "name": "Development",
+            "parentId": "wrk_1",
+            "scope": "workspace"
+        },
+        {
+            "_id": "req_1",
+            "_type": "request",
+            "authentication": {},
+            "body": {},
+            "created": 1713398400000,
+            "description": "Verificar se a API está online",
+            "headers": [],
+            "isPrivate": false,
+            "method": "GET",
+            "modified": 1713398400000,
+            "name": "Health Check",
+            "parentId": "fld_1",
+            "settingDisableRenderRequestBody": false,
+            "settingEncodeUrl": true,
+            "settingFollowRedirects": "global",
+            "settingRebuildPath": true,
+            "settingSendCookies": true,
+            "settingStoreCookies": true,
+            "url": "{{ base_url }}/health"
+        },
+        {
+            "_id": "req_2",
+            "_type": "request",
+            "authentication": {},
+            "body": {
+                "mimeType": "application/json",
+                "text": "{\"nome\": \"Notebook Dell XPS 13\", \"descricao\": \"Laptop ultraportátil com processador Intel i7\", \"preco\": 4999.99, \"quantidade\": 5}"
+            },
+            "created": 1713398400000,
+            "description": "Criar novo produto",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "isPrivate": false,
+            "method": "POST",
+            "modified": 1713398400000,
+            "name": "Criar Produto",
+            "parentId": "fld_1",
+            "settingDisableRenderRequestBody": false,
+            "settingEncodeUrl": true,
+            "settingFollowRedirects": "global",
+            "settingRebuildPath": true,
+            "settingSendCookies": true,
+            "settingStoreCookies": true,
+            "url": "{{ base_url }}/api/produtos"
+        },
+        {
+            "_id": "req_3",
+            "_type": "request",
+            "authentication": {},
+            "body": {},
+            "created": 1713398400000,
+            "description": "Listar todos os produtos",
+            "headers": [],
+            "isPrivate": false,
+            "method": "GET",
+            "modified": 1713398400000,
+            "name": "Listar Produtos",
+            "parentId": "fld_1",
+            "settingDisableRenderRequestBody": false,
+            "settingEncodeUrl": true,
+            "settingFollowRedirects": "global",
+            "settingRebuildPath": true,
+            "settingSendCookies": true,
+            "settingStoreCookies": true,
+            "url": "{{ base_url }}/api/produtos"
+        },
+        {
+            "_id": "req_4",
+            "_type": "request",
+            "authentication": {},
+            "body": {},
+            "created": 1713398400000,
+            "description": "Obter um produto específico",
+            "headers": [],
+            "isPrivate": false,
+            "method": "GET",
+            "modified": 1713398400000,
+            "name": "Obter Produto",
+            "parentId": "fld_1",
+            "settingDisableRenderRequestBody": false,
+            "settingEncodeUrl": true,
+            "settingFollowRedirects": "global",
+            "settingRebuildPath": true,
+            "settingSendCookies": true,
+            "settingStoreCookies": true,
+            "url": "{{ base_url }}/api/produtos/PRODUTO_ID"
+        },
+        {
+            "_id": "req_5",
+            "_type": "request",
+            "authentication": {},
+            "body": {
+                "mimeType": "application/json",
+                "text": "{\"nome\": \"Notebook Dell XPS 15\", \"preco\": 5500.00, \"quantidade\": 10}"
+            },
+            "created": 1713398400000,
+            "description": "Atualizar um produto existente",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "isPrivate": false,
+            "method": "PUT",
+            "modified": 1713398400000,
+            "name": "Atualizar Produto",
+            "parentId": "fld_1",
+            "settingDisableRenderRequestBody": false,
+            "settingEncodeUrl": true,
+            "settingFollowRedirects": "global",
+            "settingRebuildPath": true,
+            "settingSendCookies": true,
+            "settingStoreCookies": true,
+            "url": "{{ base_url }}/api/produtos/PRODUTO_ID"
+        },
+        {
+            "_id": "req_6",
+            "_type": "request",
+            "authentication": {},
+            "body": {},
+            "created": 1713398400000,
+            "description": "Deletar um produto",
+            "headers": [],
+            "isPrivate": false,
+            "method": "DELETE",
+            "modified": 1713398400000,
+            "name": "Deletar Produto",
+            "parentId": "fld_1",
+            "settingDisableRenderRequestBody": false,
+            "settingEncodeUrl": true,
+            "settingFollowRedirects": "global",
+            "settingRebuildPath": true,
+            "settingSendCookies": true,
+            "settingStoreCookies": true,
+            "url": "{{ base_url }}/api/produtos/PRODUTO_ID"
+        },
+        {
+            "_id": "fld_1",
+            "_type": "request_group",
+            "children": [
+                "req_1",
+                "req_2",
+                "req_3",
+                "req_4",
+                "req_5",
+                "req_6"
+            ],
+            "created": 1713398400000,
+            "description": "",
+            "environment": {},
+            "environmentPropertyOrder": null,
+            "isPrivate": false,
+            "modified": 1713398400000,
+            "name": "Produto API",
+            "parentId": "wrk_1"
+        }
+    ]
+}
